@@ -1,0 +1,32 @@
+title: Suspicious Recon Tool Execution from Unusual Parent
+id: 40a8de0a-8cba-49d2-868e-778cbcb8e8db
+status: experimental
+description: Detects recon tool execution spawned by suspicious parent processes
+date: 2026-12-28
+author: Arseny Kuleshov
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_tool:
+    Image|endswith:
+      - "/curl"
+      - "/ping"
+      - "/nmap"
+      - "/nc"
+  selection_parent:
+    ParentImage|endswith:
+      - "/httpd"
+      - "/nginx"
+      - "/apache2"
+      - "/php-fpm"
+      - "/node"
+  condition: selection_tool and selection_parent
+falsepositives:
+  - Web applications legitimately invoking network tools
+  - Monitoring agents spawned by web server processes
+level: medium
+tags:
+  - attack.discovery
+  - attack.t1046
+  - attack.t1018

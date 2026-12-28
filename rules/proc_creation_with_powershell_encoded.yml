@@ -1,0 +1,21 @@
+title: Suspicious PowerShell Encoded Command
+id: 2f5598a4-7cd2-4527-bf16-7643fb083760
+status: experimental
+description: Detects PowerShell execution with encoded command parameter
+author: Arseny Kuleshov
+date: 2026/12/28
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith: '\powershell.exe'
+    CommandLine|contains: "-EncodedCommand"
+  condition: selection
+falsepositives:
+  - Legitimate administrative scripts
+  - Legitimate data backup scripts
+level: medium
+tags:
+  - attack.execution
+  - attack.t1059.001
