@@ -1,4 +1,4 @@
-# Sigma Detection Portfolio
+# Sigma Rules Collection 
 
 ## Purpose
 Detection rules derived from SOC analyst experience, with test cases and FP analysis.
